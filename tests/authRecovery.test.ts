@@ -16,6 +16,7 @@ vi.mock("password-hash-wasm/argon2id", () => ({
 }));
 
 vi.stubEnv("CONVEX_CLOUD_URL", "https://some-deployment.convex.cloud");
+vi.stubEnv("SITE_URL", "https://lifeadmin.nebunova.cloud");
 
 const modules = import.meta.glob(["../convex/**/*.{ts,js}", "!../convex/**/*.d.ts"]);
 async function fixture() {
@@ -37,9 +38,10 @@ async function start(t: Awaited<ReturnType<typeof fixture>>["t"]) {
   const emails = await sentEmails(t);
   const message = emails.filter((email) => email.subject === "Reset your password").at(-1)!;
   expect(message.to).toEqual(["owner@example.com"]);
-  const url = message.text!.match(/https?:\/\/[^\s]+/)![0];
-  expect(new URL(url).pathname).toBe("/reset-password");
-  return { browserSecret: result.browserSecret, emailCode: new URL(url).searchParams.get("code")! };
+  const url = new URL(message.text!.match(/https?:\/\/[^\s]+/)![0]);
+  expect(url.origin).toBe("https://lifeadmin.nebunova.cloud");
+  expect(url.pathname).toBe("/reset-password");
+  return { browserSecret: result.browserSecret, emailCode: url.searchParams.get("code")! };
 }
 
 describe("Auth v2 password recovery", () => {

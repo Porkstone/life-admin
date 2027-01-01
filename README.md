@@ -14,14 +14,14 @@ The backend code is in the `convex` directory.
 ## Hosting architecture
 
 The production frontend is currently deployed on Vercel at
-[`https://life-admin-ui.vercel.app/`](https://life-admin-ui.vercel.app/). It is
+[`https://lifeadmin.nebunova.cloud/`](https://lifeadmin.nebunova.cloud/). It is
 not hosted by Convex. Convex hosts the backend functions, database, and
 authentication functions only.
 
 The Vercel deployment's `VITE_CONVEX_URL` must point to the intended Convex
-backend deployment. On the Convex deployment, `SITE_URL` must be set to the
-Vercel frontend URL so emailed recovery links
-return users to the correct application.
+backend deployment. Set `SITE_URL` on that Convex deployment to
+`https://lifeadmin.nebunova.cloud` so recovery emails open on the same
+origin where the reset was requested.
 
 ## Supported browsers
 

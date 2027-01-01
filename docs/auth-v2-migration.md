@@ -12,7 +12,7 @@ Configure these on **each target Convex deployment** before deploying:
   The old Chef `CONVEX_RESEND_API_KEY` proxy is not supported by v2.
 - `AUTH_EMAIL_FROM`: a sender accepted by Resend, for example
   `Life Admin <auth@your-verified-domain.example>`.
-- `SITE_URL`: the frontend origin, currently `https://life-admin-ui.vercel.app`.
+- `SITE_URL`: the frontend origin, currently `https://lifeadmin.nebunova.cloud`.
   Recovery emails point to this origin, rather than the Convex HTTP origin.
 
 Resend's onboarding sender can deliver only to the Resend account owner's
